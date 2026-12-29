@@ -1,0 +1,10 @@
+# Claude through LiteLLM on a Claude subscription.
+# No API key here: Claude Code sends its own subscription OAuth token, and LiteLLM forwards it to Anthropic.
+model_list:
+  - model_name: "anthropic/*"
+    litellm_params:
+      model: "anthropic/*"
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
