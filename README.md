@@ -20,10 +20,8 @@ Claude Code ──► LiteLLM proxy (Docker, 127.0.0.1:4000) ──► api.anthr
 - `claude-litellm.ps1`: interactive Claude Code through the proxy.
 - `.venv/` (gitignored): the LiteLLM Python package (1.115.1), to read its source, e.g.
   `.venv/Lib/site-packages/litellm/llms/anthropic/common_utils.py` (OAuth token handling).
-- `.env` (gitignored): master key, salt key, Postgres password, `LITELLM_VIRTUAL_KEY`.
-
-The subscription token is read from `../opencode-pdlc/.env` (`CLAUDE_SETUP_TOKEN`) or the `CLAUDE_SETUP_TOKEN`
-environment variable.
+- `.env` (gitignored): your subscription token (`CLAUDE_SETUP_TOKEN`), master key, salt key, Postgres password,
+  `LITELLM_VIRTUAL_KEY`. Start from `.env.example`. A `CLAUDE_SETUP_TOKEN` environment variable overrides it.
 
 ## Run
 ```powershell
@@ -36,7 +34,8 @@ docker compose logs -f litellm                                     # the raw deb
 UI: http://127.0.0.1:4000/ui (user `admin`, password = `LITELLM_MASTER_KEY`). Set `LITELLM_LOG=INFO` in `.env` for
 quieter logs.
 
-After a fresh clone, create `.env` with `LITELLM_MASTER_KEY`, `LITELLM_SALT_KEY` and `POSTGRES_PASSWORD`, start
+After a fresh clone, `cp .env.example .env` and fill in `CLAUDE_SETUP_TOKEN` (from `claude setup-token`),
+`LITELLM_MASTER_KEY`, `LITELLM_SALT_KEY` and `POSTGRES_PASSWORD`, start
 the stack, then make a virtual key and add it as `LITELLM_VIRTUAL_KEY`:
 `curl -X POST http://127.0.0.1:4000/key/generate -H "Authorization: Bearer <master key>" -H "Content-Type: application/json" -d '{"models":["anthropic/*"]}'`
 

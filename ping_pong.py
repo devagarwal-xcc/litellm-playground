@@ -50,7 +50,7 @@ def main() -> int:
 
     env_file = read_env(HERE / ".env")
     key, master = env_file.get("LITELLM_VIRTUAL_KEY"), env_file.get("LITELLM_MASTER_KEY")
-    token = os.environ.get("CLAUDE_SETUP_TOKEN") or read_env(HERE.parent / "opencode-pdlc" / ".env").get("CLAUDE_SETUP_TOKEN")
+    token = os.environ.get("CLAUDE_SETUP_TOKEN") or env_file.get("CLAUDE_SETUP_TOKEN")
     claude = shutil.which("claude")
     if not (key and master and token and claude):
         sys.exit("Need LITELLM_VIRTUAL_KEY and LITELLM_MASTER_KEY in .env, CLAUDE_SETUP_TOKEN, and claude on PATH.")

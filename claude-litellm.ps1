@@ -6,7 +6,7 @@ function Get-EnvValue($file, $name) {
   (Get-Content $file | Where-Object { $_ -match "^$name=" } | Select-Object -First 1) -replace "^$name=", ""
 }
 $key   = Get-EnvValue "$here\.env" "LITELLM_VIRTUAL_KEY"
-$token = Get-EnvValue "$here\..\opencode-pdlc\.env" "CLAUDE_SETUP_TOKEN"
+$token = Get-EnvValue "$here\.env" "CLAUDE_SETUP_TOKEN"
 Remove-Item Env:ANTHROPIC_API_KEY, Env:ANTHROPIC_AUTH_TOKEN -ErrorAction SilentlyContinue
 $env:CLAUDE_CODE_OAUTH_TOKEN  = $token
 $env:ANTHROPIC_BASE_URL       = "http://127.0.0.1:4000"
